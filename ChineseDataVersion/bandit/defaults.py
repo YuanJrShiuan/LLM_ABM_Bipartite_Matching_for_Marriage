@@ -1,0 +1,30 @@
+"""Shared defaults for the public LLM-ABM matching demo."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+DEFAULT_PROFILES_PATH = PROJECT_ROOT / "examples" / "demo_profiles.json"
+DEFAULT_PROMPTS_PATH = PROJECT_ROOT / "ChineseDataVersion" / "prompts.json"
+DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "outputs"
+DEFAULT_ONLINE_SCORE_CACHE = DEFAULT_OUTPUT_DIR / "online_score_cache.json"
+
+DEFAULT_CONTEXT_SETTING = "dyadic_compact"
+DEFAULT_PROPOSAL_POLICY = "bandit_ucb"
+DEFAULT_TOTAL_ROUNDS = 500
+DEFAULT_CANDIDATE_SET_SIZE = 25
+DEFAULT_RESERVATION_UTILITY = 0.25
+DEFAULT_LOCK_PROB = 0.05
+DEFAULT_EPSILON_U = 0.01
+DEFAULT_BETA = 1.0
+DEFAULT_LAMBDA_REG = 1.0
+DEFAULT_PROPOSAL_COST = 0.0
+DEFAULT_PROPOSAL_COST_INCREMENT = 0.0
+DEFAULT_SWITCHING_COST = 0.0
+DEFAULT_ACCEPTANCE_PRIOR = 0.5
+DEFAULT_LLM_MODEL = "deepseek-v4-pro"
+DEFAULT_LLM_BASE_URL = "https://api.deepseek.com/v1"
+DEFAULT_LLM_TEMPERATURE = 0.0

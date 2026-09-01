@@ -1,0 +1,74 @@
+[
+  {
+    "agent_id": "M_001",
+    "gender": "male",
+    "age": 29,
+    "income_ratio": 1.5,
+    "actual_monthly_income": 4200,
+    "family_background": "urban",
+    "housing": "owns_house",
+    "education_level": "university_and_above",
+    "appearance": "average",
+    "short_description": "A 29-year-old male software analyst with a university degree. He has stable income, owns a small apartment, comes from an urban family, and is described as calm and practical."
+  },
+  {
+    "agent_id": "M_002",
+    "gender": "male",
+    "age": 34,
+    "income_ratio": 2.0,
+    "actual_monthly_income": 5600,
+    "family_background": "rural",
+    "housing": "no_house",
+    "education_level": "high_school",
+    "appearance": "attractive",
+    "short_description": "A 34-year-old male sales manager with a high school education. He earns above-average income, does not currently own real estate, grew up in a rural family, and is socially confident."
+  },
+  {
+    "agent_id": "M_003",
+    "gender": "male",
+    "age": 41,
+    "income_ratio": 1.0,
+    "actual_monthly_income": 3000,
+    "family_background": "urban",
+    "housing": "owns_house",
+    "education_level": "middle_school_and_below",
+    "appearance": "average",
+    "short_description": "A 41-year-old male shop owner with modest income and an independent home. He has an urban family background and is described as dependable and family-oriented."
+  },
+  {
+    "agent_id": "F_001",
+    "gender": "female",
+    "age": 27,
+    "income_ratio": 1.2,
+    "actual_monthly_income": 3600,
+    "family_background": "urban",
+    "housing": "no_house",
+    "education_level": "university_and_above",
+    "appearance": "attractive",
+    "short_description": "A 27-year-old female teacher with a university degree. She has steady income, does not own property, comes from an urban family, and is regarded as warm and expressive."
+  },
+  {
+    "agent_id": "F_002",
+    "gender": "female",
+    "age": 32,
+    "income_ratio": 1.0,
+    "actual_monthly_income": 3100,
+    "family_background": "rural",
+    "housing": "owns_house",
+    "education_level": "high_school",
+    "appearance": "average",
+    "short_description": "A 32-year-old female administrator with a high school education. She owns a home, has moderate income, grew up in a rural family, and values stability."
+  },
+  {
+    "agent_id": "F_003",
+    "gender": "female",
+    "age": 38,
+    "income_ratio": 2.0,
+    "actual_monthly_income": 5900,
+    "family_background": "urban",
+    "housing": "owns_house",
+    "education_level": "university_and_above",
+    "appearance": "average",
+    "short_description": "A 38-year-old female accountant with a university degree. She earns a strong income, owns an apartment, has an urban family background, and prefers careful long-term planning."
+  }
+]

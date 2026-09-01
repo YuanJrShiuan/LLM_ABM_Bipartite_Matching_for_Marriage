@@ -1,0 +1,40 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime outputs and caches
+outputs/
+*.log
+*.tmp
+
+# Private paper artifacts and experiment outputs
+ChineseDataVersion/data/
+ChineseDataVersion/data_analysis/
+ChineseDataVersion/bandit_results/
+ChineseDataVersion/gs_results/
+ChineseDataVersion/axtell_results/
+ChineseDataVersion/bandit docs/
+ChineseDataVersion/paper manuscript/
+ChineseDataVersion/result presentation/
+LLM_ABM_Bipartite_Matching/odd_version/
+odd_version/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# LaTeX/PDF artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.pdf
+*.synctex.gz
