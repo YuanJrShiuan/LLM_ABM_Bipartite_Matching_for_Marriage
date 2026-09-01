@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p outputs
 
-python -m ChineseDataVersion.bandit.bandit_matching \
+python -m China_Market_Simulation.bandit.bandit_matching \
   --profiles examples/demo_profiles.json \
   --utility-provider online \
   --scores outputs/online_score_cache.json \

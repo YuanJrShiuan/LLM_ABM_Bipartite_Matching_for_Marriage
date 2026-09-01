@@ -149,7 +149,7 @@ class OnlineLLMScoreProvider(UtilityProvider):
                 load_prompts,
             )
         except ImportError:
-            from ChineseDataVersion.scoring_pipeline import (  # type: ignore[import-not-found]
+            from China_Market_Simulation.scoring_pipeline import (  # type: ignore[import-not-found]
                 DeepSeekBackend,
                 _score_one_pair,
                 load_prompts,

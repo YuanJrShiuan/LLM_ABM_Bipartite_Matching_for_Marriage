@@ -12,7 +12,7 @@ files, figures, or experiment result directories.
 
 ## What Is Included
 
-- Local Logistic-UCB matching agents in `ChineseDataVersion/bandit/`.
+- Local Logistic-UCB matching agents in `China_Market_Simulation/bandit/`.
 - Encounter-time online LLM scoring through `OnlineLLMScoreProvider`.
 - Optional strict cached-score provider for user-supplied score files.
 - Gale-Shapley and Axtell-Kimbrough baseline implementations.
@@ -39,7 +39,7 @@ the paper:
 | Proposal costs | `0.0` |
 | Acceptance prior | `0.5` |
 
-These values live in `ChineseDataVersion/bandit/defaults.py` and are used by
+These values live in `China_Market_Simulation/bandit/defaults.py` and are used by
 the CLI and demos. Demo scripts override the number of rounds and candidate
 set size to keep toy runs inexpensive.
 
@@ -89,7 +89,7 @@ paper's main table.
 ## Manual CLI Usage
 
 ```bash
-python -m ChineseDataVersion.bandit.bandit_matching \
+python -m China_Market_Simulation.bandit.bandit_matching \
   --profiles examples/demo_profiles.json \
   --utility-provider online \
   --scores outputs/online_score_cache.json \
@@ -101,7 +101,7 @@ python -m ChineseDataVersion.bandit.bandit_matching \
 To run with a user-provided score cache instead of online API calls:
 
 ```bash
-python -m ChineseDataVersion.bandit.bandit_matching \
+python -m China_Market_Simulation.bandit.bandit_matching \
   --profiles examples/demo_profiles.json \
   --utility-provider cached \
   --scores path/to/your_scores.json
@@ -116,9 +116,9 @@ inventing scores.
 The scoring pipeline can build directional score files directly:
 
 ```bash
-python -m ChineseDataVersion.scoring_pipeline \
+python -m China_Market_Simulation.scoring_pipeline \
   --profiles examples/demo_profiles.json \
-  --prompts ChineseDataVersion/prompts.json \
+  --prompts China_Market_Simulation/prompts.json \
   --output outputs/dyadic_scores.json \
   --limit 0
 ```
@@ -126,7 +126,7 @@ python -m ChineseDataVersion.scoring_pipeline \
 ## Tests
 
 ```bash
-python -m unittest discover -s ChineseDataVersion/tests
+python -m unittest discover -s China_Market_Simulation/tests
 ```
 
 The tests use injected or cached scoring and do not call external APIs.

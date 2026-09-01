@@ -8,9 +8,9 @@ from pathlib import Path
 
 import numpy as np
 
-from ChineseDataVersion.bandit.agent import CONTEXT_FEATURES, Agent, build_context
-from ChineseDataVersion.bandit.bandit_matching import run_bandit_matching
-from ChineseDataVersion.bandit.defaults import (
+from China_Market_Simulation.bandit.agent import CONTEXT_FEATURES, Agent, build_context
+from China_Market_Simulation.bandit.bandit_matching import run_bandit_matching
+from China_Market_Simulation.bandit.defaults import (
     DEFAULT_ACCEPTANCE_PRIOR,
     DEFAULT_BETA,
     DEFAULT_CANDIDATE_SET_SIZE,
@@ -22,13 +22,14 @@ from ChineseDataVersion.bandit.defaults import (
     DEFAULT_RESERVATION_UTILITY,
     DEFAULT_TOTAL_ROUNDS,
 )
-from ChineseDataVersion.bandit.utility_provider import CachedScoreProvider, OnlineLLMScoreProvider
-from ChineseDataVersion.axtell_matching import axtell_kimbrough
-from ChineseDataVersion.gs_matching import (
+from China_Market_Simulation.bandit.utility_provider import CachedScoreProvider, OnlineLLMScoreProvider
+from China_Market_Simulation.axtell_matching import axtell_kimbrough
+from China_Market_Simulation.gs_matching import (
     compute_score_tied_stats,
     count_score_blocking_pairs,
     verify_stability,
 )
+from China_Market_Simulation.scoring_pipeline import DIMENSIONS, validate_and_normalise
 
 
 def profile(agent_id: str, gender: str, *, age: int = 30, income: int = 2500) -> dict:
@@ -58,6 +59,22 @@ class DefaultConfigTests(unittest.TestCase):
         self.assertEqual(DEFAULT_BETA, 1.0)
         self.assertEqual(DEFAULT_LAMBDA_REG, 1.0)
         self.assertEqual(DEFAULT_ACCEPTANCE_PRIOR, 0.5)
+
+
+class ScoringPipelineTests(unittest.TestCase):
+    def test_validate_accepts_overall_desirability_as_llm_score(self) -> None:
+        parsed = {
+            "evaluator_id": "M1",
+            "candidate_id": "F1",
+            "dimension_scores": {name: 50 for name in DIMENSIONS},
+            "overall_desirability": 77,
+            "brief_reason": "schema compatibility",
+        }
+        record = validate_and_normalise(parsed, "M1", "F1")
+        self.assertEqual(record["evaluator_id"], "M1")
+        self.assertEqual(record["candidate_id"], "F1")
+        self.assertEqual(record["llm_score"], 77.0)
+        self.assertEqual(record["overall_desirability"], 77)
 
 
 class UtilityProviderTests(unittest.TestCase):

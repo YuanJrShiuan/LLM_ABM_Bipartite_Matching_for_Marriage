@@ -8,7 +8,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_PROFILES_PATH = PROJECT_ROOT / "examples" / "demo_profiles.json"
-DEFAULT_PROMPTS_PATH = PROJECT_ROOT / "ChineseDataVersion" / "prompts.json"
+DEFAULT_PROMPTS_PATH = PROJECT_ROOT / "China_Market_Simulation" / "prompts.json"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "outputs"
 DEFAULT_ONLINE_SCORE_CACHE = DEFAULT_OUTPUT_DIR / "online_score_cache.json"
 

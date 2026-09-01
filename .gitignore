@@ -9,18 +9,20 @@ outputs/
 *.tmp
 
 # Private paper artifacts and experiment outputs
-ChineseDataVersion/data/
-ChineseDataVersion/data_analysis/
-ChineseDataVersion/bandit_results/
-ChineseDataVersion/gs_results/
-ChineseDataVersion/axtell_results/
-ChineseDataVersion/bandit docs/
-ChineseDataVersion/paper manuscript/
-ChineseDataVersion/result presentation/
+China_Market_Simulation/data/
+China_Market_Simulation/data_analysis/
+China_Market_Simulation/bandit_results/
+China_Market_Simulation/gs_results/
+China_Market_Simulation/axtell_results/
+China_Market_Simulation/bandit docs/
+China_Market_Simulation/paper manuscript/
+China_Market_Simulation/result presentation/
 LLM_ABM_Bipartite_Matching/odd_version/
 odd_version/
 
 # Python
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/

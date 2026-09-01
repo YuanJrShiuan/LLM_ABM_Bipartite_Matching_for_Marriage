@@ -9,7 +9,7 @@ Usage
 ----
 .. code-block:: bash
 
-    cd ChineseDataVersion
+    cd China_Market_Simulation
     # Deterministic tie-breaking by candidate_id
     python gs_matching.py --input outputs/dyadic_scores.json
 

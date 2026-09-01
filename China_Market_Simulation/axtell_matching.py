@@ -9,7 +9,7 @@ Usage
 ----
 .. code-block:: bash
 
-    cd ChineseDataVersion
+    cd China_Market_Simulation
     python axtell_matching.py \
       --input outputs/dyadic_scores.json \
       --lock-prob 0.05 \
@@ -30,7 +30,7 @@ from typing import Any
 
 try:
     from gs_matching import compute_mutual_mean_score, compute_score_tied_stats, count_score_blocking_pairs
-except ImportError:  # imported as ChineseDataVersion.axtell_matching
+except ImportError:  # imported as China_Market_Simulation.axtell_matching
     from .gs_matching import compute_mutual_mean_score, compute_score_tied_stats, count_score_blocking_pairs
 
 

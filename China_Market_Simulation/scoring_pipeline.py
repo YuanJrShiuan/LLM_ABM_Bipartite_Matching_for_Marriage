@@ -16,7 +16,7 @@ Usage
 -----
 .. code-block:: bash
 
-    cd ChineseDataVersion
+    cd China_Market_Simulation
 
     # Default: randomly sample up to 10 M + 10 F from the chosen profile file
     python scoring_pipeline.py --seed 42
@@ -66,7 +66,7 @@ try:
         DEFAULT_PROFILES_PATH,
         DEFAULT_PROMPTS_PATH,
     )
-except ImportError:  # imported as ChineseDataVersion.scoring_pipeline
+except ImportError:  # imported as China_Market_Simulation.scoring_pipeline
     from .bandit.defaults import (
         DEFAULT_LLM_BASE_URL,
         DEFAULT_LLM_MODEL,
@@ -328,7 +328,9 @@ def validate_and_normalise(
     ``llm_score`` are clamped to [0, 100].
     """
     # -- top-level keys -------------------------------------------------------
-    # Defensive: LLM sometimes outputs "llm_score" instead of "overall_desirability"
+    # Defensive: accept either score field name and keep both in the record.
+    if "llm_score" not in parsed and "overall_desirability" in parsed:
+        parsed["llm_score"] = parsed["overall_desirability"]
     if "overall_desirability" not in parsed and "llm_score" in parsed:
         parsed["overall_desirability"] = parsed["llm_score"]
     for key in REQUIRED_TOP_KEYS:

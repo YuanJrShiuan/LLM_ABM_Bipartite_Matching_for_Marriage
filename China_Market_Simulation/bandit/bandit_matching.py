@@ -9,7 +9,7 @@ Usage
 -----
 .. code-block:: bash
 
-    cd ChineseDataVersion
+    cd China_Market_Simulation
     python -m bandit.bandit_matching \
       --profiles ../examples/demo_profiles.json \
       --utility-provider online \
