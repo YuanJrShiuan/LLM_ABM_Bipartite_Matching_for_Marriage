@@ -68,6 +68,27 @@ The ablation compares:
 
 Generated outputs and score caches are ignored by git.
 
+## Agent Modeling
+
+Each agent is represented by a public profile and an internal evaluation rule.
+The public profile is a JSON object with observable attributes such as age,
+income, family background, housing, education, appearance, and a short natural
+language description. The toy profiles in `examples/demo_profiles.json` show
+the required schema.
+
+Preference modeling is implemented through `China_Market_Simulation/prompts.json`.
+The prompts define gender-specific evaluation theories and ask the LLM to
+return directional scores for a concrete evaluator-candidate encounter. Because
+scores are directional, the valuation from `M_001` to `F_001` can differ from
+the valuation from `F_001` to `M_001`.
+
+The public LLM-ABM path does not require precomputed complete preference lists.
+When a candidate is first encountered, the simulator calls the configured LLM,
+stores the dyadic score in a cache, and lets the proposing agent update its
+local acceptance model from observed accept/reject feedback. Users can modify
+the toy profiles, prompts, or `PersonGeneration.py` to define a different
+market population.
+
 ## Main LLM-ABM CLI
 
 ```bash
@@ -128,30 +149,6 @@ python -m China_Market_Simulation.scoring_pipeline \
   --prompts China_Market_Simulation/prompts.json \
   --dry-run
 ```
-
-## Research Defaults
-
-The default LLM-ABM configuration is defined in
-`China_Market_Simulation/bandit/defaults.py`.
-
-| Parameter | Default |
-| --- | --- |
-| Context setting | `dyadic_compact` |
-| Proposal policy | `bandit_ucb` |
-| Total rounds | `500` |
-| Candidate set size | `25` |
-| Reservation utility | `0.25` |
-| Lock probability | `0.05` |
-| Utility threshold | `0.01` |
-| UCB beta | `1.0` |
-| L2 lambda | `1.0` |
-| Proposal cost | `0.0` |
-| Proposal cost increment | `0.0` |
-| Switching cost | `0.0` |
-| Acceptance prior | `0.5` |
-
-Demo scripts override some values, such as `rounds` and `candidate-set-size`,
-to keep API usage small.
 
 ## Baselines
 
